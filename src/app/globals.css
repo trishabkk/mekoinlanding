@@ -1,15 +1,24 @@
 @import "tailwindcss";
 
+/* Base variables (light/dark theme) */
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* MeKoin brand palette */
+  --bg-color: #4f26c0;
+  --heading-color: #ffffff;
+  --text-color: #ffffff;
+  --text-muted-color: #d1c4e9;
+  --card-bg-color: rgba(255, 255, 255, 0.07);
+  --card-border-color: rgba(255, 255, 255, 0.15);
+  --primary-accent: #00bfff;
+  --secondary-accent: #87ceeb;
+  --tertiary-accent: #b2ffff;
+  --quaternary-accent: #6495ed;
+  --grid-line-color: rgba(255, 255, 255, 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +28,142 @@
   }
 }
 
+/* Body */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
+
+/* Cards */
+.card {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--card-border-color);
+  backdrop-filter: blur(10px);
+}
+
+/* Charts */
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 300px;
+  max-height: 400px;
+}
+@media (min-width: 768px) {
+  .chart-container {
+    height: 350px;
+  }
+}
+
+/* Forms */
+.form-input {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.form-input:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--primary-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-accent);
+}
+.submit-btn {
+  background-color: var(--primary-accent);
+  transition: background-color 0.3s ease;
+}
+.submit-btn:hover {
+  background-color: #00a5e0;
+}
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Orbit animation */
+.flow-arrow {
+  font-size: 2rem;
+  color: var(--primary-accent);
+  line-height: 1;
+}
+@keyframes subtle-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.5); }
+  50% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+}
+.star-pulse {
+  animation: subtle-pulse 5s infinite;
+}
+.orbit-path {
+  position: absolute;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.1);
+  border-width: 1px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.orbiting-star {
+  position: absolute;
+  z-index: 30;
+  will-change: transform;
+}
+
+/* Tooltips */
+.tooltip-container {
+  position: relative;
+  cursor: pointer;
+}
+.tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+  background-color: #1f2937;
+  color: #fff;
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+  z-index: 50;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+.tooltip-container:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Center star effect */
+.center-star-container::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.center-star-container.active::after {
+  animation: expand-ring 2s ease-out infinite;
+}
+@keyframes expand-ring {
+  0% {
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.7);
+    opacity: 1;
+  }
+  100% {
+    width: 300%;
+    height: 300%;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0);
+    opacity: 0;
+  }
+}
+
